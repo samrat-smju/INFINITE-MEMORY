@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "INFINITE MEMORY record",
+  "description": "A provenance-aware record for an AI agent memory store.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "content", "kind", "source", "created_at", "updated_at", "status", "confidence", "tags", "related_ids"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "content": {"type": "string", "minLength": 1},
+    "kind": {"type": "string", "enum": ["fact", "preference", "decision", "lesson", "task_state"]},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "reference"],
+      "properties": {
+        "type": {"type": "string", "enum": ["user_statement", "project_file", "tool_result", "external_source", "agent_observation", "unknown"]},
+        "reference": {"type": "string"}
+      }
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "status": {"type": "string", "enum": ["active", "superseded", "needs_verification"]},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "tags": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "related_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "supersedes": {"type": ["string", "null"]}
+  }
+}
