@@ -1,0 +1,13 @@
+{
+  "id": "project-decision-001",
+  "content": "The skill is an instruction layer; cross-session persistence requires an explicitly configured storage backend.",
+  "kind": "decision",
+  "source": {"type": "user_statement", "reference": "Project architecture discussion"},
+  "created_at": "2026-12-28T00:00:00Z",
+  "updated_at": "2026-12-28T00:00:00Z",
+  "status": "active",
+  "confidence": 1.0,
+  "tags": ["architecture", "skill-format", "persistence"],
+  "related_ids": [],
+  "supersedes": null
+}
