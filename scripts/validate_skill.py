@@ -42,8 +42,13 @@ def main():
         fail("Frontmatter name must be infinite-memory")
     if not description or len(description.group(1).strip()) < 20:
         fail("Frontmatter description is missing or too short")
+    headings = {
+        re.sub(r"^\\d+\\.\\s*", "", line[3:].strip())
+        for line in content.splitlines()
+        if line.startswith("## ")
+    }
     for section in SECTIONS:
-        if "## " + section not in content:
+        if section not in headings:
             fail("Missing section: " + section)
     try:
         schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
