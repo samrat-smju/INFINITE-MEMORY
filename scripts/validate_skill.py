@@ -43,7 +43,7 @@ def main():
     if not description or len(description.group(1).strip()) < 20:
         fail("Frontmatter description is missing or too short")
     headings = {
-        re.sub(r"^\\d+\\.\\s*", "", line[3:].strip())
+        re.sub(r"^\d+\.\s*", "", line[3:].strip())
         for line in content.splitlines()
         if line.startswith("## ")
     }
